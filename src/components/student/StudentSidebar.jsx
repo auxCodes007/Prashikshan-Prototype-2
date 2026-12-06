@@ -1,16 +1,20 @@
 import React, { useState, useEffect } from 'react'
-import { 
-  LayoutDashboard, 
-  BookOpen, 
-  FileText, 
-  TrendingUp, 
-  MessageCircle, 
-  Settings, 
-  LogOut, 
+import {
+  LayoutDashboard,
+  ClipboardCheck,
+  Compass,
+  Briefcase,
+  ListChecks,
+  BookOpen,
+  TrendingUp,
+  BadgeCheck,
+  MessageCircle,
+  LogOut,
   Menu,
   X,
   GraduationCap
 } from 'lucide-react'
+import { BRAND } from '../../config/brand'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useAuth } from '../../contexts/AuthContext'
 
@@ -34,11 +38,14 @@ const StudentSidebar = ({ activeSection, onSectionChange }) => {
 
   const navigationItems = [
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
-    { id: 'courses', label: 'Skill Development', icon: BookOpen },
-    { id: 'assignments', label: 'Daily Logbook', icon: FileText },
-    { id: 'progress', label: 'Progress & Credits', icon: TrendingUp },
-    { id: 'messages', label: 'Notifications', icon: MessageCircle },
-    { id: 'settings', label: 'Settings', icon: Settings },
+    { id: 'assessment', label: 'Skill Assessment', icon: ClipboardCheck },
+    { id: 'mapping', label: 'Skill Mapping', icon: Compass },
+    { id: 'opportunities', label: 'Internships & Jobs', icon: Briefcase },
+    { id: 'applications', label: 'Application Tracker', icon: ListChecks },
+    { id: 'programs', label: 'Learning Programs', icon: BookOpen },
+    { id: 'progress', label: 'Internship Progress', icon: TrendingUp },
+    { id: 'portfolio', label: 'Digital Portfolio', icon: BadgeCheck },
+    { id: 'notifications', label: 'Notifications', icon: MessageCircle },
   ]
 
   const handleLogout = () => {
@@ -114,7 +121,7 @@ const StudentSidebar = ({ activeSection, onSectionChange }) => {
               <GraduationCap className="text-white" size={20} />
             </div>
             <div>
-              <h1 className="font-bold text-lg text-gray-900">Prashikshan</h1>
+              <h1 className="font-bold text-lg text-gray-900">{BRAND.name}</h1>
               <p className="text-xs text-gray-500">Student Portal</p>
             </div>
           </motion.div>
@@ -129,7 +136,7 @@ const StudentSidebar = ({ activeSection, onSectionChange }) => {
         </div>
 
         {/* Navigation */}
-        <nav className="flex-1 p-4 space-y-2">
+        <nav className="flex-1 p-4 space-y-1 overflow-y-auto">
           {navigationItems.map((item) => {
             const Icon = item.icon
             const isActive = activeSection === item.id

@@ -186,7 +186,7 @@ const ActivityFeed = () => {
             No recent activity
           </h3>
           <p className="text-gray-600">
-            Your recent activities will appear here as you engage with courses and assignments.
+            Your recent activities will appear here as you apply, learn and complete internship tasks.
           </p>
         </div>
       )}

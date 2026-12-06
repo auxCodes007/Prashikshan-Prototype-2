@@ -1,19 +1,19 @@
 import React from 'react'
 import { motion } from 'framer-motion'
-import { UserCheck, ClipboardList, Award, ArrowRight } from 'lucide-react'
+import { ClipboardCheck, Compass, Send, Award, ArrowRight } from 'lucide-react'
 import { howItWorksSteps } from '../data/mockData'
 
 const HowItWorks = () => {
   const getIcon = (iconName) => {
     switch (iconName) {
-      case 'user-check':
-        return <UserCheck className="w-8 h-8" />
-      case 'clipboard-list':
-        return <ClipboardList className="w-8 h-8" />
-      case 'award':
-        return <Award className="w-8 h-8" />
+      case 'clipboard-check':
+        return <ClipboardCheck className="w-8 h-8" />
+      case 'compass':
+        return <Compass className="w-8 h-8" />
+      case 'send':
+        return <Send className="w-8 h-8" />
       default:
-        return <UserCheck className="w-8 h-8" />
+        return <Award className="w-8 h-8" />
     }
   }
 
@@ -21,7 +21,8 @@ const HowItWorks = () => {
     const colors = [
       { bg: 'bg-blue-500', light: 'bg-blue-100', text: 'text-blue-600' },
       { bg: 'bg-green-500', light: 'bg-green-100', text: 'text-green-600' },
-      { bg: 'bg-purple-500', light: 'bg-purple-100', text: 'text-purple-600' }
+      { bg: 'bg-purple-500', light: 'bg-purple-100', text: 'text-purple-600' },
+      { bg: 'bg-orange-500', light: 'bg-orange-100', text: 'text-orange-600' }
     ]
     return colors[index % colors.length]
   }
@@ -46,7 +47,7 @@ const HowItWorks = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
             viewport={{ once: true }}
           >
-            Simple, transparent process that benefits students, institutions, and industry partners
+            From skill assessment to placement, in four steps
           </motion.p>
         </div>
 
@@ -56,7 +57,7 @@ const HowItWorks = () => {
             {/* Connection Lines */}
             <div className="absolute top-20 left-0 w-full h-0.5 bg-gray-200"></div>
             
-            <div className="grid grid-cols-3 gap-8">
+            <div className="grid grid-cols-4 gap-6">
               {howItWorksSteps.map((step, index) => {
                 const colors = getStepColor(index)
                 return (
@@ -183,8 +184,7 @@ const HowItWorks = () => {
               Ready to get started?
             </h3>
             <p className="text-gray-600 mb-6 max-w-2xl mx-auto">
-              Join thousands of students, faculty, and industry partners who are already 
-              using Prashikshan to create meaningful internship experiences.
+              Students, academicians, industries and institutions each get a workspace built for them.
             </p>
             <motion.button
               className="btn-primary text-lg px-8 py-4 group"

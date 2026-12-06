@@ -2,147 +2,84 @@ import React, { useState } from 'react'
 import { motion } from 'framer-motion'
 import StudentSidebar from '../components/student/StudentSidebar'
 import StudentHeader from '../components/student/StudentHeader'
-import StudentProfile from '../components/student/StudentProfile'
-import OverviewStats from '../components/student/OverviewStats'
-import AlertBanner from '../components/student/AlertBanner'
-import SkillCertifications from '../components/student/SkillCertifications'
-import InternshipBrowser from '../components/student/InternshipBrowser'
-import DailyLogbook from '../components/student/DailyLogbook'
-import ActivityFeed from '../components/student/ActivityFeed'
+import StudentHome from '../components/student/StudentHome'
+import SkillAssessment from '../components/student/SkillAssessment'
+import SkillMapping from '../components/student/SkillMapping'
+import Opportunities from '../components/student/Opportunities'
+import ApplicationTracker from '../components/student/ApplicationTracker'
+import LearningPrograms from '../components/student/LearningPrograms'
+import InternshipProgress from '../components/student/InternshipProgress'
+import DigitalPortfolio from '../components/student/DigitalPortfolio'
 import NotificationsWidget from '../components/student/NotificationsWidget'
-import NEPCredits from '../components/student/NEPCredits'
-import PerformanceAnalytics from '../components/student/PerformanceAnalytics'
+import { BRAND, SIH } from '../config/brand'
+import { savedSkillProfile } from '../data/sihData'
+
+const titles = {
+  dashboard: 'Dashboard',
+  assessment: 'Skill Assessment',
+  mapping: 'Skill Mapping',
+  opportunities: 'Internships & Jobs',
+  applications: 'Application Tracker',
+  programs: 'Learning Programs',
+  progress: 'Internship Progress',
+  portfolio: 'Digital Portfolio',
+  notifications: 'Notifications',
+}
 
 const StudentDashboard = () => {
   const [activeSection, setActiveSection] = useState('dashboard')
   const [searchQuery, setSearchQuery] = useState('')
+  const [applied, setApplied] = useState([])
+  const [profile, setProfile] = useState(savedSkillProfile)
 
-  const handleSectionChange = (sectionId) => {
-    setActiveSection(sectionId)
-  }
+  const handleApply = (id) => setApplied((prev) => (prev.includes(id) ? prev : [...prev, id]))
 
-  const handleSearchChange = (query) => {
-    setSearchQuery(query)
-  }
-
-  const renderDashboardContent = () => {
+  const renderContent = () => {
     switch (activeSection) {
-      case 'courses':
-        return (
-          <div className="space-y-8">
-            <SkillCertifications />
-            <InternshipBrowser />
-          </div>
-        )
-      case 'assignments':
-        return <DailyLogbook />
+      case 'assessment':
+        return <SkillAssessment profile={profile} onProfileChange={setProfile} />
+      case 'mapping':
+        return <SkillMapping onNavigate={setActiveSection} />
+      case 'opportunities':
+        return <Opportunities applied={applied} onApply={handleApply} />
+      case 'applications':
+        return <ApplicationTracker applied={applied} />
+      case 'programs':
+        return <LearningPrograms />
       case 'progress':
-        return (
-          <div className="space-y-8">
-            <NEPCredits />
-            <PerformanceAnalytics />
-          </div>
-        )
-      case 'messages':
+        return <InternshipProgress />
+      case 'portfolio':
+        return <DigitalPortfolio />
+      case 'notifications':
         return <NotificationsWidget />
-      case 'settings':
-        return (
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-8 text-center">
-            <h2 className="text-xl font-bold text-gray-900 mb-4">Settings</h2>
-            <p className="text-gray-600">Settings page will be implemented here.</p>
-          </div>
-        )
       default:
-        return (
-          <div className="space-y-8">
-            <StudentProfile />
-            <OverviewStats />
-            <AlertBanner />
-            <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
-              <div className="xl:col-span-2 space-y-8">
-                <SkillCertifications />
-                <InternshipBrowser />
-                <DailyLogbook />
-              </div>
-              <div className="space-y-8">
-              
-                <ActivityFeed />
-                <NotificationsWidget />
-              </div>
-            </div>
-          </div>
-        )
-    }
-  }
-
-  const getSectionTitle = () => {
-    switch (activeSection) {
-      case 'courses':
-        return 'Skill Development'
-      case 'assignments':
-        return 'Daily Logbook'
-      case 'progress':
-        return 'Progress & Credits'
-      case 'messages':
-        return 'Notifications'
-      case 'settings':
-        return 'Settings'
-      default:
-        return 'Dashboard'
-    }
-  }
-
-  const pageVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { 
-      opacity: 1, 
-      y: 0,
-      transition: {
-        duration: 0.4,
-        ease: "easeOut"
-      }
+        return <StudentHome applied={applied} profile={profile} onNavigate={setActiveSection} />
     }
   }
 
   return (
     <div className="flex h-screen bg-gray-50">
-      {/* Sidebar */}
-      <StudentSidebar 
-        activeSection={activeSection} 
-        onSectionChange={handleSectionChange} 
-      />
-      
-      {/* Main Content */}
+      <StudentSidebar activeSection={activeSection} onSectionChange={setActiveSection} />
+
       <div className="flex-1 flex flex-col min-w-0">
-        {/* Header */}
-        <StudentHeader 
-          title={getSectionTitle()}
-          searchQuery={searchQuery}
-          onSearchChange={handleSearchChange}
-        />
-        
-        {/* Main Content Area */}
+        <StudentHeader title={titles[activeSection] || 'Dashboard'} searchQuery={searchQuery} onSearchChange={setSearchQuery} />
+
         <main className="flex-1 overflow-auto">
           <motion.div
-            key={activeSection} // This ensures animation triggers on section change
-            variants={pageVariants}
-            initial="hidden"
-            animate="visible"
+            key={activeSection}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0, transition: { duration: 0.4, ease: 'easeOut' } }}
             className="p-6 max-w-7xl mx-auto"
           >
-            {renderDashboardContent()}
+            {renderContent()}
           </motion.div>
         </main>
 
-        {/* Footer */}
         <footer className="border-t border-gray-200 bg-white px-6 py-4">
           <div className="flex items-center justify-between text-sm text-gray-600">
-            <div>
-              © 2025 Prashikshan. All rights reserved.
-            </div>
+            <div>© {new Date().getFullYear()} {BRAND.name} · {SIH.edition} · {SIH.psId}</div>
             <div className="flex items-center space-x-4">
               <button className="hover:text-primary-600 transition-colors">Help</button>
-              <button className="hover:text-primary-600 transition-colors">Support</button>
               <button className="hover:text-primary-600 transition-colors">Privacy</button>
             </div>
           </div>

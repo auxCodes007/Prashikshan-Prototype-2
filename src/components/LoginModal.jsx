@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { X, User, Mail, Building, Lock } from 'lucide-react'
+import { X, User, Mail, Building, Lock, Users, Landmark } from 'lucide-react'
 import { useAuth } from '../contexts/AuthContext'
 import { validateForm } from '../utils/helpers'
 import { useNavigate } from 'react-router-dom'
+import { ROLES } from '../config/brand'
 
 const LoginModal = ({ isOpen, onClose, defaultRole = 'student' }) => {
   const navigate = useNavigate()
@@ -93,14 +94,7 @@ const LoginModal = ({ isOpen, onClose, defaultRole = 'student' }) => {
         setErrors({})
 
         // Navigate based on role
-        if (formData.role === 'faculty') {
-          navigate('/faculty')
-        } else if (formData.role === 'student') {
-          navigate('/student')
-        } else if (formData.role === 'industry') {
-          // For now, redirect to homepage - can be changed later
-          navigate('/industry')
-        }
+        navigate(ROLES[formData.role]?.route || '/')
       }
     } catch (error) {
       console.error('Login error:', error)
@@ -113,8 +107,9 @@ const LoginModal = ({ isOpen, onClose, defaultRole = 'student' }) => {
   const getRoleIcon = (role) => {
     switch (role) {
       case 'student': return <User className="w-5 h-5" />
-      case 'faculty': return <User className="w-5 h-5" />
+      case 'academician': return <Users className="w-5 h-5" />
       case 'industry': return <Building className="w-5 h-5" />
+      case 'institution': return <Landmark className="w-5 h-5" />
       default: return <User className="w-5 h-5" />
     }
   }
@@ -122,8 +117,9 @@ const LoginModal = ({ isOpen, onClose, defaultRole = 'student' }) => {
   const getRoleDisplayName = (role) => {
     switch (role) {
       case 'student': return 'Student'
-      case 'faculty': return 'Faculty/Admin'
-      case 'industry': return 'Industry/Hirer'
+      case 'academician': return 'Academician'
+      case 'industry': return 'Industry'
+      case 'institution': return 'Institution'
       default: return 'User'
     }
   }
@@ -182,8 +178,9 @@ const LoginModal = ({ isOpen, onClose, defaultRole = 'student' }) => {
                   className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                 >
                   <option value="student">Student</option>
-                  <option value="faculty">Faculty/Admin</option>
-                  <option value="industry">Industry/Hirer</option>
+                  <option value="academician">Academician</option>
+                  <option value="industry">Industry</option>
+                  <option value="institution">Institution</option>
                 </select>
               </div>
 
@@ -211,10 +208,10 @@ const LoginModal = ({ isOpen, onClose, defaultRole = 'student' }) => {
                 )}
               </div>
 
-              {(formData.role === 'faculty' || formData.role === 'industry') && (
+              {formData.role !== 'student' && (
                 <div>
                   <label htmlFor="institution" className="block text-sm font-medium text-gray-700 mb-2">
-                    {formData.role === 'faculty' ? 'Institution Name' : 'Company Name'}
+                    {formData.role === 'industry' ? 'Company Name' : 'Institution Name'}
                   </label>
                   <div className="relative">
                     <Building className="w-5 h-5 text-gray-400 absolute left-3 top-1/2 transform -translate-y-1/2" />
@@ -227,7 +224,7 @@ const LoginModal = ({ isOpen, onClose, defaultRole = 'student' }) => {
                       className={`w-full pl-12 pr-4 py-3 border rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent ${
                         errors.institution ? 'border-red-300' : 'border-gray-300'
                       }`}
-                      placeholder={`Enter your ${formData.role === 'faculty' ? 'institution' : 'company'} name`}
+                      placeholder={`Enter your ${formData.role === 'industry' ? 'company' : 'institution'} name`}
                       required
                     />
                   </div>
@@ -280,7 +277,7 @@ const LoginModal = ({ isOpen, onClose, defaultRole = 'student' }) => {
                 <p className="text-sm text-gray-600 text-center">
                   Don't have an account? 
                   <button type="button" className="text-primary-600 hover:text-primary-700 ml-1 underline">
-                    Contact your institution
+                    Contact your institution or company admin
                   </button>
                 </p>
               </div>

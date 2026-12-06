@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { ArrowRight, BookOpen, Users, Laptop, MapPin, Zap, CheckCircle } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { smoothScrollTo } from '../utils/helpers'
+import { BRAND, SIH } from '../config/brand'
 
 const Hero = () => {
   const handleGetStarted = () => {
@@ -53,17 +54,24 @@ const Hero = () => {
             transition={{ duration: 0.8, ease: "easeOut" }}
           >
             <div className="space-y-6">
+              <div className="inline-flex flex-wrap items-center gap-2 bg-white border border-primary-200 text-primary-700 text-xs sm:text-sm font-medium px-4 py-2 rounded-full shadow-sm">
+                <span>{SIH.edition}</span>
+                <span className="text-primary-300">|</span>
+                <span>Problem Statement {SIH.psId}</span>
+                <span className="text-primary-300">|</span>
+                <span>{SIH.organization}</span>
+              </div>
               <motion.h1 
                 className="text-4xl lg:text-5xl xl:text-6xl font-bold text-gray-900 leading-tight"
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.2 }}
               >
-                <span className="block font-extrabold">Prashikshan</span>
+                <span className="block font-extrabold">{BRAND.name}</span>
                 <span className="block text-primary-600 mt-2 font-bold">
-                  internships that connect
+                  where skills meet
                 </span>
-                <span className="block mt-2 font-bold">learning with real work</span>
+                <span className="block mt-2 font-bold">industry opportunity</span>
               </motion.h1>
               
               <motion.div
@@ -73,10 +81,10 @@ const Hero = () => {
                 transition={{ duration: 0.8, delay: 0.4 }}
               >
                 <p className="text-lg lg:text-xl text-gray-600 leading-relaxed font-medium">
-                  <span className="font-semibold">Discover, apply, track and validate internships</span>
+                  <span className="font-semibold">Skill mapping, internships and placements on one portal</span>
                 </p>
                 <p className="text-base lg:text-lg text-gray-500 leading-relaxed">
-                  Designed for students, colleges and industry.
+                  One platform for students, academicians, industries and institutions.
                 </p>
               </motion.div>
             </div>
@@ -106,7 +114,7 @@ const Hero = () => {
                   className="inline-flex items-center bg-white hover:bg-gray-50 text-primary-600 border-2 border-primary-600 px-8 py-4 rounded-xl font-medium transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 text-base group shadow-lg"
                 >
                   <BookOpen className="w-5 h-5 mr-2 group-hover:scale-110 transition-transform" />
-                  View Internship Guide
+                  View Platform Guide
                 </Link>
               </motion.div>
             </motion.div>
@@ -120,15 +128,15 @@ const Hero = () => {
             >
               <div className="flex items-center space-x-2 text-gray-600 bg-white/80 px-4 py-2 rounded-full shadow-sm">
                 <CheckCircle className="w-5 h-5 text-primary-500" />
-                <span className="text-sm font-medium">Verified Employers</span>
+                <span className="text-sm font-medium">Skill-based Matching</span>
               </div>
               <div className="flex items-center space-x-2 text-gray-600 bg-white/80 px-4 py-2 rounded-full shadow-sm">
                 <CheckCircle className="w-5 h-5 text-primary-500" />
-                <span className="text-sm font-medium">NEP Compliant</span>
+                <span className="text-sm font-medium">Role-based Access</span>
               </div>
               <div className="flex items-center space-x-2 text-gray-600 bg-white/80 px-4 py-2 rounded-full shadow-sm">
                 <CheckCircle className="w-5 h-5 text-primary-500" />
-                <span className="text-sm font-medium">Rural Support</span>
+                <span className="text-sm font-medium">Verified Digital Portfolio</span>
               </div>
             </motion.div>
           </motion.div>

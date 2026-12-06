@@ -15,24 +15,24 @@ const StudentHeader = ({ title = 'Dashboard', searchQuery, onSearchChange }) => 
     {
       id: 1,
       type: 'assignment',
-      title: 'Assignment due tomorrow',
-      message: 'React Component Library due at 11:59 PM',
+      title: 'Interview on 18 Dec',
+      message: 'TechCorp Solutions, 2:00 PM (online)',
       time: '2 hours ago',
       unread: true
     },
     {
       id: 2,
       type: 'grade',
-      title: 'New grade posted',
-      message: 'Database Design Project: A-',
+      title: 'New job match: 88%',
+      message: 'Frontend Engineer (Entry level) at CloudNest Systems',
       time: '1 day ago',
       unread: true
     },
     {
       id: 3,
       type: 'message',
-      title: 'Message from Dr. Sarah Johnson',
-      message: 'Great work on your recent submission',
+      title: 'Message from your mentor, Rajesh Kumar',
+      message: 'Good progress on the authentication module',
       time: '2 days ago',
       unread: false
     }
@@ -89,7 +89,7 @@ const StudentHeader = ({ title = 'Dashboard', searchQuery, onSearchChange }) => 
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={16} />
               <input
                 type="text"
-                placeholder="Search courses, assignments..."
+                placeholder="Search internships, jobs, programs..."
                 value={searchValue}
                 onChange={handleSearchChange}
                 className="pl-10 pr-4 py-2 w-64 lg:w-80 border border-gray-300 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-200"
@@ -246,7 +246,7 @@ const StudentHeader = ({ title = 'Dashboard', searchQuery, onSearchChange }) => 
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={16} />
             <input
               type="text"
-              placeholder="Search courses, assignments..."
+              placeholder="Search internships, jobs, programs..."
               value={searchValue}
               onChange={handleSearchChange}
               className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-200"

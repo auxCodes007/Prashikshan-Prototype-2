@@ -11,32 +11,26 @@ import {
   Github,
   ExternalLink 
 } from 'lucide-react'
+import { BRAND, SIH } from '../config/brand'
 
 const Footer = () => {
   const footerLinks = {
     product: [
+      { name: 'Problem statement', href: '#problem-statement' },
       { name: 'Features', href: '#features' },
       { name: 'How it works', href: '#how-it-works' },
-      { name: 'Pricing', href: '#' },
-      { name: 'FAQ', href: '#' }
+      { name: 'Choose your role', href: '#role-cards' }
     ],
     resources: [
-      { name: 'Internship Guide', href: '/guide' },
-      { name: 'Documentation', href: '#' },
-      { name: 'Blog', href: '#' },
-      { name: 'Help Center', href: '#' }
+      { name: 'Platform Guide', href: '/guide' },
+      { name: 'FAQ', href: '/guide' }
     ],
     company: [
-      { name: 'About Us', href: '#' },
-      { name: 'Careers', href: '#' },
-      { name: 'Contact', href: 'mailto:team@prashikshan.example' },
-      { name: 'Press Kit', href: '#' }
+      { name: 'Contact', href: `mailto:${BRAND.email}` }
     ],
     legal: [
-      { name: 'Privacy Policy', href: '#' },
-      { name: 'Terms of Service', href: '#' },
-      { name: 'Cookie Policy', href: '#' },
-      { name: 'Data Protection', href: '#' }
+      { name: 'Privacy Policy', href: '/guide' },
+      { name: 'Data Protection', href: '/guide' }
     ]
   }
 
@@ -74,29 +68,24 @@ const Footer = () => {
                   <div className="p-2 bg-primary-600 rounded-xl">
                     <GraduationCap className="w-8 h-8 text-white" />
                   </div>
-                  <span className="text-2xl font-bold">Prashikshan</span>
+                  <span className="text-2xl font-bold">{BRAND.name}</span>
                 </Link>
                 
                 <p className="text-gray-300 leading-relaxed mb-6 max-w-md">
-                  Bridging the gap between academia and industry through meaningful, 
-                  verified internship experiences that benefit students, institutions, and employers.
+                  {BRAND.shortTagline}. {BRAND.tagline}.
                 </p>
                 
                 {/* Contact Info */}
                 <div className="space-y-3">
                   <div className="flex items-center space-x-3 text-gray-300">
                     <Mail className="w-5 h-5 flex-shrink-0" />
-                    <a href="mailto:team@prashikshan.example" className="hover:text-primary-400 transition-colors">
-                      team@prashikshan.example
+                    <a href={`mailto:${BRAND.email}`} className="hover:text-primary-400 transition-colors">
+                      {BRAND.email}
                     </a>
                   </div>
                   <div className="flex items-center space-x-3 text-gray-300">
-                    <Phone className="w-5 h-5 flex-shrink-0" />
-                    <span>+91 98765 43210</span>
-                  </div>
-                  <div className="flex items-center space-x-3 text-gray-300">
                     <MapPin className="w-5 h-5 flex-shrink-0" />
-                    <span>Bengaluru, Karnataka, India</span>
+                    <span>{SIH.edition} · {SIH.psId} · {SIH.organization}</span>
                   </div>
                 </div>
               </motion.div>
@@ -228,11 +217,11 @@ const Footer = () => {
             {/* Copyright */}
             <div className="flex items-center space-x-4">
               <p className="text-gray-400 text-sm">
-                © {new Date().getFullYear()} Prashikshan. All rights reserved.
+                © {new Date().getFullYear()} {BRAND.name}. Prototype for {SIH.edition}.
               </p>
               <span className="hidden sm:block text-gray-600">|</span>
               <p className="text-gray-400 text-sm">
-                Made with ❤️ for NEP 2020
+                Problem Statement {SIH.psId} · {SIH.theme}
               </p>
             </div>
 
@@ -271,7 +260,7 @@ const Footer = () => {
           <div className="max-w-md mx-auto text-center">
             <h4 className="font-semibold mb-2">Stay updated</h4>
             <p className="text-gray-400 text-sm mb-4">
-              Get the latest news about internship opportunities and platform updates
+              Get updates about new openings, programs and platform features
             </p>
             <div className="flex space-x-2">
               <input

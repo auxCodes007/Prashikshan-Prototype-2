@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { motion } from 'framer-motion'
-import { GraduationCap, Users, Building2, ArrowRight } from 'lucide-react'
+import { GraduationCap, Users, Building2, Landmark, ArrowRight } from 'lucide-react'
+import { BRAND } from '../config/brand'
 import { roleCardsData } from '../data/mockData'
 import LoginModal from './LoginModal'
 
@@ -23,6 +24,8 @@ const RoleCards = () => {
         return <Users className="w-8 h-8" />
       case 'building-2':
         return <Building2 className="w-8 h-8" />
+      case 'landmark':
+        return <Landmark className="w-8 h-8" />
       default:
         return <GraduationCap className="w-8 h-8" />
     }
@@ -32,10 +35,12 @@ const RoleCards = () => {
     switch (id) {
       case 'student':
         return 'from-blue-500 to-primary-600'
-      case 'faculty':
+      case 'academician':
         return 'from-green-500 to-emerald-600'
       case 'industry':
         return 'from-purple-500 to-indigo-600'
+      case 'institution':
+        return 'from-orange-500 to-amber-600'
       default:
         return 'from-primary-500 to-primary-600'
     }
@@ -62,25 +67,25 @@ const RoleCards = () => {
               transition={{ duration: 0.6, delay: 0.2 }}
               viewport={{ once: true }}
             >
-              Get started with the platform based on your role and requirements
+              One portal with role-based access for students, academicians, industries and institutions
             </motion.p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8 lg:gap-12">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
             {roleCardsData.map((role, index) => (
               <motion.div
                 key={role.id}
-                className="group"
+                className="group h-full"
                 initial={{ opacity: 0, y: 50 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: index * 0.2 }}
                 viewport={{ once: true }}
               >
-                <div className="relative bg-white rounded-2xl p-8 shadow-lg border border-gray-100 card-hover group-hover:shadow-2xl group-hover:border-primary-200 transition-all duration-300">
+                <div className="relative h-full bg-white rounded-2xl p-6 shadow-lg border border-gray-100 card-hover group-hover:shadow-2xl group-hover:border-primary-200 transition-all duration-300">
                   {/* Gradient background on hover */}
                   <div className={`absolute inset-0 bg-gradient-to-br ${getGradientColors(role.id)} opacity-0 group-hover:opacity-5 rounded-2xl transition-opacity duration-300`}></div>
                   
-                  <div className="relative z-10">
+                  <div className="relative z-10 h-full flex flex-col">
                     {/* Icon */}
                     <motion.div
                       className={`inline-flex p-4 rounded-xl bg-gradient-to-br ${getGradientColors(role.id)} text-white mb-6 group-hover:scale-110 transition-transform duration-300`}
@@ -96,7 +101,7 @@ const RoleCards = () => {
                     </h3>
 
                     {/* Benefits */}
-                    <div className="space-y-3 mb-8">
+                    <div className="space-y-3 mb-8 flex-1">
                       {role.benefits.map((benefit, idx) => (
                         <motion.div
                           key={idx}
@@ -115,7 +120,7 @@ const RoleCards = () => {
                     {/* CTA Button */}
                     <motion.button
                       onClick={() => openLoginModal(role.loginType)}
-                      className={`w-full bg-gradient-to-r ${getGradientColors(role.id)} text-white font-medium py-3 px-6 rounded-xl hover:shadow-lg transition-all duration-200 flex items-center justify-center space-x-2 group/btn`}
+                      className={`w-full bg-gradient-to-r ${getGradientColors(role.id)} text-white font-medium py-3 px-4 text-sm rounded-xl hover:shadow-lg transition-all duration-200 flex items-center justify-center space-x-2 group/btn`}
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
                     >
@@ -146,8 +151,8 @@ const RoleCards = () => {
             viewport={{ once: true }}
           >
             <p className="text-gray-500 text-sm">
-              Don't have an account? Contact your institution or 
-              <a href="mailto:team@prashikshan.example" className="text-primary-600 hover:text-primary-700 ml-1 underline">
+              Don't have an account? Ask your institution or 
+              <a href={`mailto:${BRAND.email}`} className="text-primary-600 hover:text-primary-700 ml-1 underline">
                 reach out to us
               </a>
             </p>

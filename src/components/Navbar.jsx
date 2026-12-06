@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import { Menu, X, GraduationCap } from 'lucide-react'
 import { useAuth } from '../contexts/AuthContext'
 import { navItems } from '../data/mockData'
+import { BRAND, ROLES } from '../config/brand'
 import { smoothScrollTo } from '../utils/helpers'
 import LoginModal from './LoginModal'
 
@@ -64,12 +65,12 @@ const Navbar = () => {
                 <GraduationCap className="w-6 h-6 text-white" />
               </div>
               <span className="text-xl lg:text-2xl font-bold text-gray-900">
-                Prashikshan
+                {BRAND.name}
               </span>
             </Link>
 
             {/* Desktop Navigation */}
-            <div className="hidden lg:flex items-center space-x-8">
+            <div className="hidden xl:flex items-center space-x-6">
               {navItems.map((item) => (
                 <div key={item.name}>
                   {item.href.startsWith('#') ? (
@@ -99,15 +100,15 @@ const Navbar = () => {
             </div>
 
             {/* Desktop Login Buttons / User Menu */}
-            <div className="hidden lg:flex items-center space-x-3">
+            <div className="hidden xl:flex items-center space-x-3">
               {isLoggedIn() ? (
                 <div className="flex items-center space-x-4">
                   <span className="text-sm text-gray-600">
-                    Welcome, {user.role}!
+                    Welcome, {ROLES[user.role]?.label || user.role}!
                   </span>
-{user.role === 'faculty' && (
+{ROLES[user.role] && (
                     <Link
-                      to="/faculty"
+                      to={ROLES[user.role].route}
                       className="btn-secondary text-sm px-4 py-2"
                     >
                       Dashboard
@@ -126,29 +127,32 @@ const Navbar = () => {
                     onClick={() => openLoginModal('student')}
                     className="btn-secondary text-sm px-4 py-2"
                   >
-                    Student Login
+                    Student
                   </button>
                   <button
-                    onClick={() => openLoginModal('faculty')}
+                    onClick={() => openLoginModal('academician')}
                     className="btn-secondary text-sm px-4 py-2"
                   >
-                    Faculty Login
+                    Academician
                   </button>
                   <button
                     onClick={() => openLoginModal('industry')}
+                    className="btn-secondary text-sm px-4 py-2"
+                  >
+                    Industry
+                  </button>
+                  <button
+                    onClick={() => openLoginModal('institution')}
                     className="btn-primary text-sm px-4 py-2"
                   >
-                    Industry Login
+                    Institution
                   </button>
                 </>
               )}
             </div>
-            <div className="translate-widget">
-  <div id="google_translate_element"></div>
-</div>
 
             {/* Mobile Menu Button */}
-            <div className="lg:hidden">
+            <div className="xl:hidden">
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                 className="p-2 rounded-lg text-gray-700 hover:bg-gray-100 transition-colors"
@@ -166,7 +170,7 @@ const Navbar = () => {
 
         {/* Mobile Menu */}
         <motion.div
-          className={`lg:hidden border-t ${
+          className={`xl:hidden border-t ${
             isScrolled ? 'border-gray-200' : 'border-white/20'
           }`}
           initial={false}
@@ -214,11 +218,11 @@ const Navbar = () => {
                 {isLoggedIn() ? (
                   <div className="space-y-3">
                     <p className="text-sm text-gray-600">
-                      Welcome, {user.role}!
+                      Welcome, {ROLES[user.role]?.label || user.role}!
                     </p>
-{user.role === 'faculty' && (
-                      <Link
-                        to="/faculty"
+{ROLES[user.role] && (
+                    <Link
+                      to={ROLES[user.role].route}
                         className="btn-secondary text-sm px-4 py-2 w-full text-center block"
                         onClick={() => setIsMobileMenuOpen(false)}
                       >
@@ -241,16 +245,22 @@ const Navbar = () => {
                       Student Login
                     </button>
                     <button
-                      onClick={() => openLoginModal('faculty')}
+                      onClick={() => openLoginModal('academician')}
                       className="btn-secondary text-sm px-4 py-2 w-full"
                     >
-                      Faculty Login
+                      Academician Login
                     </button>
                     <button
                       onClick={() => openLoginModal('industry')}
-                      className="btn-primary text-sm px-4 py-2 w-full"
+                      className="btn-secondary text-sm px-4 py-2 w-full"
                     >
                       Industry Login
+                    </button>
+                    <button
+                      onClick={() => openLoginModal('institution')}
+                      className="btn-primary text-sm px-4 py-2 w-full"
+                    >
+                      Institution Login
                     </button>
                   </div>
                 )}

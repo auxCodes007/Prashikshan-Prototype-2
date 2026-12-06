@@ -1,17 +1,23 @@
 import React from 'react'
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
 import HomePage from './pages/HomePage'
-import InternshipGuide from './pages/InternshipGuide'
-import FacultyDemo from './pages/FacultyDemo'
-import Faculty from './pages/Faculty'
+import Guide from './pages/Guide'
+import Academician from './pages/Academician'
+import Institution from './pages/Institution'
 import StudentDashboard from './pages/StudentDashboard'
 import Industry from './pages/Industry'
 import { AuthProvider, useAuth } from './contexts/AuthContext'
 
-function FacultyRoute() {
+function AcademicianRoute() {
   const { user } = useAuth()
-  if (!user || user.role !== 'faculty') return <Navigate to="/" replace />
-  return <Faculty />
+  if (!user || user.role !== 'academician') return <Navigate to="/" replace />
+  return <Academician />
+}
+
+function InstitutionRoute() {
+  const { user } = useAuth()
+  if (!user || user.role !== 'institution') return <Navigate to="/" replace />
+  return <Institution />
 }
 
 function StudentRoute() {
@@ -33,9 +39,9 @@ function App() {
         <div className="App">
           <Routes>
             <Route path="/" element={<HomePage />} />
-            <Route path="/guide" element={<InternshipGuide />} />
-            <Route path="/faculty" element={<FacultyRoute />} />
-            <Route path="/faculty-demo" element={<FacultyDemo />} />
+            <Route path="/guide" element={<Guide />} />
+            <Route path="/academician" element={<AcademicianRoute />} />
+            <Route path="/institution" element={<InstitutionRoute />} />
             <Route path="/student" element={<StudentRoute />} />
             <Route path="/industry" element={<IndustryRoute />} />
           </Routes>

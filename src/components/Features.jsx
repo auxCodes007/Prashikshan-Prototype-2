@@ -1,33 +1,32 @@
 import React from 'react'
 import { motion } from 'framer-motion'
-import { 
-  ShieldCheck, 
-  BookOpen, 
-  GraduationCap, 
-  LayoutDashboard, 
-  MapPin, 
-  BarChart3 
+import {
+  ClipboardCheck,
+  Compass,
+  Briefcase,
+  GraduationCap,
+  UserCog,
+  Network,
+  BarChart3,
+  BadgeCheck,
+  ShieldCheck,
 } from 'lucide-react'
-import { featuresData } from '../data/mockData'
+import { featuresData, platformCapabilities } from '../data/mockData'
 
 const Features = () => {
+  const icons = {
+    'clipboard-check': ClipboardCheck,
+    compass: Compass,
+    briefcase: Briefcase,
+    'graduation-cap': GraduationCap,
+    'user-cog': UserCog,
+    network: Network,
+    'bar-chart-3': BarChart3,
+    'badge-check': BadgeCheck,
+  }
   const getIcon = (iconName) => {
-    switch (iconName) {
-      case 'shield-check':
-        return <ShieldCheck className="w-8 h-8" />
-      case 'book-open':
-        return <BookOpen className="w-8 h-8" />
-      case 'graduation-cap':
-        return <GraduationCap className="w-8 h-8" />
-      case 'layout-dashboard':
-        return <LayoutDashboard className="w-8 h-8" />
-      case 'map-pin':
-        return <MapPin className="w-8 h-8" />
-      case 'bar-chart-3':
-        return <BarChart3 className="w-8 h-8" />
-      default:
-        return <ShieldCheck className="w-8 h-8" />
-    }
+    const Icon = icons[iconName] || ShieldCheck
+    return <Icon className="w-8 h-8" />
   }
 
   const getIconColor = (index) => {
@@ -37,7 +36,9 @@ const Features = () => {
       'text-purple-600 bg-purple-100',
       'text-orange-600 bg-orange-100',
       'text-red-600 bg-red-100',
-      'text-indigo-600 bg-indigo-100'
+      'text-indigo-600 bg-indigo-100',
+      'text-teal-600 bg-teal-100',
+      'text-pink-600 bg-pink-100'
     ]
     return colors[index % colors.length]
   }
@@ -53,7 +54,7 @@ const Features = () => {
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            Features & Solutions
+            Portal features
           </motion.h2>
           <motion.p 
             className="text-xl text-gray-600 max-w-3xl mx-auto"
@@ -62,12 +63,11 @@ const Features = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
             viewport={{ once: true }}
           >
-            Comprehensive tools and features designed to make internships effective, 
-            transparent, and beneficial for all stakeholders
+            One portal that supports the full lifecycle of skill development, internships and placements
           </motion.p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           {featuresData.map((feature, index) => (
             <motion.div
               key={feature.id}
@@ -113,30 +113,18 @@ const Features = () => {
         >
           <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
             <h3 className="text-2xl font-bold text-gray-900 mb-4">
-              Built for the New Education Policy (NEP) 2020
+              Built for a secure, scalable platform
             </h3>
             <p className="text-gray-600 max-w-3xl mx-auto mb-6">
-              Our platform is designed to align with NEP 2020 guidelines for experiential learning, 
-              industry partnerships, and skill-based education. Every feature supports the goal of 
-              making education more holistic and practical.
+              Every role gets its own workspace, and every document and record stays protected.
             </p>
-            <div className="flex flex-wrap justify-center gap-6 text-sm">
-              <div className="flex items-center space-x-2 text-gray-600">
-                <div className="w-2 h-2 bg-primary-500 rounded-full"></div>
-                <span>Multidisciplinary Approach</span>
-              </div>
-              <div className="flex items-center space-x-2 text-gray-600">
-                <div className="w-2 h-2 bg-primary-500 rounded-full"></div>
-                <span>Industry Integration</span>
-              </div>
-              <div className="flex items-center space-x-2 text-gray-600">
-                <div className="w-2 h-2 bg-primary-500 rounded-full"></div>
-                <span>Skill Development</span>
-              </div>
-              <div className="flex items-center space-x-2 text-gray-600">
-                <div className="w-2 h-2 bg-primary-500 rounded-full"></div>
-                <span>Rural Accessibility</span>
-              </div>
+            <div className="grid sm:grid-cols-2 gap-4 text-sm max-w-4xl mx-auto text-left">
+              {platformCapabilities.map((c) => (
+                <div key={c} className="flex items-start space-x-2 text-gray-600">
+                  <div className="w-2 h-2 bg-primary-500 rounded-full mt-1.5 flex-shrink-0"></div>
+                  <span>{c}</span>
+                </div>
+              ))}
             </div>
           </div>
         </motion.div>

@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react'
+import { BRAND } from '../config/brand'
 
 const AuthContext = createContext()
 
@@ -11,22 +12,19 @@ export const useAuth = () => {
 }
 
 export const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(null)
-  const [isLoading, setIsLoading] = useState(true)
-
-  useEffect(() => {
-    // Check for stored user data on app load
-    const storedUser = localStorage.getItem('prashikshan_user')
-    if (storedUser) {
-      try {
-        setUser(JSON.parse(storedUser))
-      } catch (error) {
-        console.error('Error parsing stored user data:', error)
-        localStorage.removeItem('prashikshan_user')
-      }
+  // Read the stored user synchronously so route guards do not bounce a refreshed page to "/".
+  const [user, setUser] = useState(() => {
+    const storedUser = localStorage.getItem(BRAND.storageKey)
+    if (!storedUser) return null
+    try {
+      return JSON.parse(storedUser)
+    } catch (error) {
+      console.error('Error parsing stored user data:', error)
+      localStorage.removeItem(BRAND.storageKey)
+      return null
     }
-    setIsLoading(false)
-  }, [])
+  })
+  const [isLoading, setIsLoading] = useState(false)
 
   const login = (userData) => {
     const userWithId = {
@@ -35,14 +33,14 @@ export const AuthProvider = ({ children }) => {
       loginTime: new Date().toISOString()
     }
     setUser(userWithId)
-    localStorage.setItem('prashikshan_user', JSON.stringify(userWithId))
+    localStorage.setItem(BRAND.storageKey, JSON.stringify(userWithId))
     console.log('User logged in:', userWithId)
     return { success: true, user: userWithId }
   }
 
   const logout = () => {
     setUser(null)
-    localStorage.removeItem('prashikshan_user')
+    localStorage.removeItem(BRAND.storageKey)
     console.log('User logged out')
   }
 
